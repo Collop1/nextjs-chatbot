@@ -1,18 +1,15 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import styles from "./page.module.css";
-/* <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
+import styles from './page.module.css';
+/* 
+className={styles.logo}
 */
 
-import { useState } from "react";
+import { useState } from 'react';
 
 export default function Home() {
-  const [prompt, setPrompt] = useState("");
-  const [result, setResult] = useState("");
+  const [prompt, setPrompt] = useState('');
+  const [result, setResult] = useState('');
 
   function formatResult(geminiRawResult) {
     // Gemini may not return you the properly formatted text.
@@ -22,9 +19,9 @@ export default function Home() {
   }
 
   async function sendPrompt() {
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt }),
     });
     const data = await res.json();
@@ -34,14 +31,14 @@ export default function Home() {
 
   return (
     //TODO: Make your UI look better by adding additional elements and styles as you wish! Possibly add your styles to a new css file called chatbot.css, and import that file in this page
-    <main style={{ padding: "2rem" }}>
+    <main style={{ padding: '2rem' }}>
       <h1>My Next.js Chatbot</h1>
       <textarea
-        rows="5"
-        cols="50"
+        rows='5'
+        cols='50'
         value={prompt}
         onChange={(e) => setPrompt(e.target.value)}
-        placeholder="Type your prompt..."
+        placeholder='Type your prompt...'
       />
       <br />
       <button onClick={sendPrompt}>Generate</button>
