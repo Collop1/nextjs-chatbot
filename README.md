@@ -1,4 +1,4 @@
-## App
+# App
 Gemini chatbot using Nexjs.
 
 Create .env.local in the root folder and add:
