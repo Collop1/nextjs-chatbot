@@ -16,9 +16,8 @@ export default class GeminiDao {
     const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
     console.log('Received tone:', tone); // Debug log
-    console.log('Prompt before tone:', prompt); // Debug log
+    console.log('User prompt:', prompt); // Debug log
     const toneInstruction = this.#getTonePrompt(tone);
-    console.log('Tone instruction:', toneInstruction); // Debug log
     const tonedPrompt = toneInstruction
       ? `${toneInstruction}\n\n${prompt}`
       : prompt;

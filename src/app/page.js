@@ -1,18 +1,14 @@
 'use client';
 
 import styles from './page.module.css';
-/* 
-className={styles.logo}
-*/
-
 import { useState } from 'react';
 import ToneSelector from '../lib/components/ToneSelector';
 import formatResult from '../lib/utils/formatResult';
 
 export default function Home() {
   const [prompt, setPrompt] = useState('');
-  const [result, setResult] = useState('');
   const [tone, setTone] = useState('default');
+  const [conversationHistory, setConversationHistory] = useState([]);
 
   async function sendPrompt() {
     const res = await fetch('/api/generate', {
@@ -27,23 +23,37 @@ export default function Home() {
   }
 
   return (
-    //TODO: Make your UI look better by adding additional elements and styles as you wish! Possibly add your styles to a new css file called chatbot.css, and import that file in this page
-    <main style={{ padding: '2rem' }}>
+    <main className={styles.mainPage}>
       <h1>My Next.js Chatbot</h1>
-      <ToneSelector
-        selectedTone={tone}
-        onToneChange={setTone}
-      />
-      <textarea
-        rows='5'
-        cols='50'
-        value={prompt}
-        onChange={(e) => setPrompt(e.target.value)}
-        placeholder='Type your prompt...'
-      />
-      <br />
-      <button onClick={sendPrompt}>Generate</button>
-      <div id="result-container"></div>
+      <div className={styles.modulesContainer}>
+        <div className={styles.promptContainer}>
+          <textarea
+            value={prompt}
+            onChange={(e) => {
+              setPrompt(e.target.value);
+              e.target.style.height = 'auto';
+              e.target.style.height = e.target.scrollHeight + 'px';
+            }}
+            onKeyDown={(e) => {
+              // Check if Enter key is pressed without Shift key
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendPrompt()
+              }
+            }}
+            placeholder='Type your prompt...'
+          />
+          <button className={styles.generateButton} onClick={sendPrompt}>Generate</button>
+        </div>
+        <div className={styles.toneContainer}>
+          <ToneSelector
+            selectedTone={tone}
+            onToneChange={setTone}
+            className={styles.toneDropbox}
+          />
+        </div>
+        <div id="result-container" className={styles.resultContainer}></div>
+      </div>
     </main>
   );
 }

@@ -34,18 +34,21 @@ h1 {
   font-size: 32px;
   font-weight: 600;
   margin-bottom: 16px;
+  margin-top: 16px;
 }
 
 h2 {
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 16px;
+  margin-top: 16px;
 }
 
 h3 {
   font-size: 20px;
   font-weight: 600;
   margin-bottom: 12px;
+  margin-top: 12px;
 }
 
 a {

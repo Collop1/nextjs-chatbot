@@ -1,9 +1,9 @@
-export default function ToneSelector({ selectedTone, onToneChange }) {
+export default function ToneSelector({ selectedTone, onToneChange, className }) {
   return (
     <select 
       value={selectedTone} 
       onChange={(e) => onToneChange(e.target.value)}
-      style={{ padding: '0.5rem', marginBottom: '1rem' }}
+      className={className}
     >
       <option value="default">Default Tone</option>
       <option value="professional">Professional</option>

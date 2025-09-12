@@ -1,0 +1,64 @@
+.mainPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.modulesContainer {
+  position: relative;
+}
+
+.promptContainer {
+  position: relative;
+  width: 600px;
+  display: flex;
+}
+
+.promptContainer textarea {
+  width: 100%;
+  min-height: 65px;
+  max-height: 150px;
+  resize: none;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: #333;
+  color: white;
+  border: 1px solid #444;
+}
+
+.generateButton {
+  position: absolute;
+  right: -100px;
+  top: 0;
+  height: 100%;
+  padding: 0 20px;
+  background-color: #444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.generateButton:hover {
+  background-color: #555;
+}
+
+.toneContainer {
+  margin-top: 5px;
+  position: relative;
+  left: 0;
+  width: 600px;
+}
+
+.toneDropbox {
+  width: 40%;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.resultContainer {
+  margin-top: 20px;
+  width: 100%;
+}
