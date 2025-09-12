@@ -1,5 +1,5 @@
 export default function formatResult(geminiRawResult) {
-  if (!geminiRawResult) return '';
+  if (!geminiRawResult) return document.createElement('div');
 
   // Create a document fragment to build the formatted result
   const formattedResult = document.createElement('div');

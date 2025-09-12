@@ -5,12 +5,19 @@ import { useState } from 'react';
 import ToneSelector from '../lib/components/ToneSelector';
 import formatResult from '../lib/utils/formatResult';
 
+
 export default function Home() {
   const [prompt, setPrompt] = useState('');
   const [tone, setTone] = useState('default');
-  const [conversationHistory, setConversationHistory] = useState([]);
 
   async function sendPrompt() {
+    const userPromptElement = document.createElement('div');
+    userPromptElement.className = styles.userPrompt;
+    userPromptElement.textContent = prompt;
+
+    const resultContainer = document.getElementById('result-container');
+    resultContainer.appendChild(userPromptElement);
+
     const res = await fetch('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -18,7 +25,7 @@ export default function Home() {
     });
     const data = await res.json();
     const formattedResult = formatResult(data.content || data.error);
-    const resultContainer = document.getElementById('result-container');
+    formattedResult.className = styles.aiResponse;
     resultContainer.appendChild(formattedResult);
   }
 
@@ -35,7 +42,6 @@ export default function Home() {
               e.target.style.height = e.target.scrollHeight + 'px';
             }}
             onKeyDown={(e) => {
-              // Check if Enter key is pressed without Shift key
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
                 sendPrompt()

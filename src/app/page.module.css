@@ -8,6 +8,7 @@
 
 .modulesContainer {
   position: relative;
+  max-width: 700px;
 }
 
 .promptContainer {
@@ -59,6 +60,32 @@
 }
 
 .resultContainer {
+  display: flex;
+  flex-direction: column;
   margin-top: 20px;
   width: 100%;
+}
+
+.userPrompt {
+  text-align: right;
+  margin: 10px 0;
+  padding: 10px 15px;
+  background-color: #444;
+  color: white;
+  border-radius: 10px;
+  align-self: flex-end;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.aiResponse {
+  text-align: left;
+  margin: 10px 0;
+  padding: 10px 15px;
+  background-color: #333;
+  color: white;
+  border-radius: 10px;
+  align-self: flex-start;
+  max-width: 80%;
+  word-wrap: break-word;
 }
